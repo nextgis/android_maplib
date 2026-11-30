@@ -419,7 +419,7 @@ public class VectorLayer
                     save();
                 } catch (Exception ex) {
                     Intent msg = new Intent(MESSAGE_ALERT_INTENT);
-                    msg.putExtra(MESSAGE_EXTRA, "ошибка добавления стиля из файла: " + ex.getMessage());
+                    msg.putExtra(MESSAGE_EXTRA, "Error on add style dfrom file: " + ex.getMessage());
                     msg.putExtra(MESSAGE_TITLE_EXTRA, R.string.error);
                     msg.setPackage(getContext().getPackageName());
                     getContext().sendBroadcast(msg);
