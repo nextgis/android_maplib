@@ -49,7 +49,7 @@ import static com.nextgis.maplib.util.Constants.JSON_MIN_LON_KEY;
 public class LayerWithStyles
         extends Resource
 {
-    private Map<Long ,String> mStylesMap;
+    private Map<Long ,String> mStylesMap = new HashMap<>();
     private Map<Long ,String> mFormsMap = new HashMap<>();
 
     private GeoEnvelope mExtent;
@@ -57,8 +57,6 @@ public class LayerWithStyles
     protected LayerWithStyles(Parcel in)
     {
         super(in);
-        mStylesMap = new HashMap<>();
-        mFormsMap = new HashMap<>();
     }
 
 
@@ -172,8 +170,8 @@ public class LayerWithStyles
 
     public void fillStyles()
     {
-        mStylesMap = new HashMap<>();
-        mFormsMap = new HashMap<>();
+        mStylesMap.clear();
+        mFormsMap.clear();
         fillStyles(mConnection.getURL(), mConnection.getLogin(), mConnection.getPassword(),
                 mRemoteId, mStylesMap, mFormsMap);
     }
