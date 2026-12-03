@@ -148,5 +148,6 @@ public abstract class LayerFactory
     public abstract void createNewVectorLayerWithForm(
             final Context context,
             final LayerGroup groupLayer,
-            final Uri uri);
+            final Uri uri,
+            final Boolean isNewJsonForm);
 }
