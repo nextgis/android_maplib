@@ -49,8 +49,17 @@ import static com.nextgis.maplib.util.Constants.JSON_MIN_LON_KEY;
 public class LayerWithStyles
         extends Resource
 {
-    private Map<Long ,String> mStylesMap = new HashMap<>();
-    private Map<Long ,String> mFormsMap = new HashMap<>();
+
+    public static class RasterElement {
+        public final String resName;
+        public final boolean isGeoTiffSource; // onblyu for raster GeoTiff main layer source
+        public RasterElement(String resName, boolean isGeoTiffSource) {
+            this.isGeoTiffSource = isGeoTiffSource; this.resName = resName; }
+    }
+
+
+    private Map<Long, RasterElement> mStylesMap = new HashMap<>();
+    private Map<Long, RasterElement> mFormsMap = new HashMap<>();
 
     private GeoEnvelope mExtent;
 
@@ -123,13 +132,18 @@ public class LayerWithStyles
 
 
     public static void fillStyles(String url, String user, String pass, Long remoteId,
-                                     Map<Long ,String> stylesMap,
-                                     Map<Long ,String> formsMap) {
+                                     Map<Long ,RasterElement> stylesMap,
+                                     Map<Long ,RasterElement> formsMap,
+                                  boolean addDownloadRootTiff,
+                                  String layerName) {
         try {
             String sURL = NGWUtil.getResourceChildrenUrl(url, remoteId);
             HttpResponse response = NetworkUtil.get(sURL, user, pass, false);
             if (!response.isOk())
                 return;
+
+            if (addDownloadRootTiff)
+                stylesMap.put(remoteId, new RasterElement(layerName + " tiff", true));
 
             JSONArray children = new JSONArray(response.getResponseBody());
             for (int i = 0; i < children.length(); i++) {
@@ -146,16 +160,17 @@ public class LayerWithStyles
                         long cRemoteId = jsonNResource.getLong("id");
                         String name = jsonNResource.getString("display_name");
                         if (stylesMap != null)
-                            stylesMap.put(cRemoteId, name);
+                            stylesMap.put(cRemoteId, new RasterElement(name, false));
                         break;
                     }
                 }
+
 
                 if (jsonNResource.optString("cls", "").equals("formbuilder_form")) {
                     long cRemoteId = jsonNResource.getLong("id");
                     String name = jsonNResource.getString("display_name");
                     if (formsMap != null) {
-                        formsMap.put(cRemoteId, name);
+                        formsMap.put(cRemoteId, new RasterElement(name, false));
                     }
                 }
             }
@@ -168,12 +183,12 @@ public class LayerWithStyles
         }
     }
 
-    public void fillStyles()
+    public void fillStyles(boolean addDownloadRootTiff, String layerName)
     {
         mStylesMap.clear();
         mFormsMap.clear();
         fillStyles(mConnection.getURL(), mConnection.getLogin(), mConnection.getPassword(),
-                mRemoteId, mStylesMap, mFormsMap);
+                mRemoteId, mStylesMap, mFormsMap, addDownloadRootTiff, layerName);
     }
 
     public int getStyleCount()
@@ -193,14 +208,22 @@ public class LayerWithStyles
     }
 
 
-    public Map<Long ,String> getForms()
+    public Map<Long ,RasterElement> getForms()
     {
         return mFormsMap;
     }
 
-    public Map<Long ,String> getStyles()
+    public Map<Long ,RasterElement> getStyles()
     {
         return mStylesMap;
+    }
+
+
+    // do  not use this method - it for one crutch
+    @Deprecated
+    public void addValueToStyle(long id, String name,boolean isGeoTiff)
+    {
+        mStylesMap.put(id, new RasterElement(name, isGeoTiff));
     }
 
     public Long getStyleId(int i)

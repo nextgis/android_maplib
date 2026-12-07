@@ -152,14 +152,12 @@ public class ResourceGroup extends Resource {
                 resource = new ResourceGroup(data, mConnection);
                 break;
             case Connection.NGWResourceTypePostgisLayer:
-//                if (mConnection.getNgwVersionMajor() < Constants.NGW_v3)
-//                    break;
             case Connection.NGWResourceTypeVectorLayer:
             case Connection.NGWResourceTypeRasterLayer:
                 LayerWithStyles layer = new LayerWithStyles(data, mConnection);
 
                     layer.fillExtent();
-                    layer.fillStyles();
+                    layer.fillStyles(type == Connection.NGWResourceTypeRasterLayer, layer.getName());
 
                 resource = layer;
                 break;
@@ -207,7 +205,7 @@ public class ResourceGroup extends Resource {
                 LayerWithStyles layer = new LayerWithStyles(data, mConnection);
                 if (!skipSubLoad) {
                     layer.fillExtent();
-                    layer.fillStyles();
+                    layer.fillStyles(type == Connection.NGWResourceTypeRasterLayer, layer.getName());
                 }
                 resource = layer;
                 break;
