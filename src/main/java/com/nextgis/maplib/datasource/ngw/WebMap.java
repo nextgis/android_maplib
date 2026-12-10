@@ -114,7 +114,7 @@ public class WebMap extends LayerWithStyles {
     }
 
     @Override
-    public String getTMSUrl(int styleNo) {
+    public String getTMSUrl() {
         ArrayList<Long> visibleIds = new ArrayList<>();
         for (WebMapChild child : mChildren)
             if (child.isVisible())

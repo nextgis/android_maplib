@@ -142,8 +142,9 @@ public class LayerWithStyles
             if (!response.isOk())
                 return;
 
-            if (addDownloadRootTiff)
-                stylesMap.put(remoteId, new RasterElement(layerName + " tiff", true));
+            // skip - now no root tiff layer at  second res checkbox
+//            if (addDownloadRootTiff)
+//                stylesMap.put(remoteId, new RasterElement(layerName + " tiff", true));
 
             JSONArray children = new JSONArray(response.getResponseBody());
             for (int i = 0; i < children.length(); i++) {
@@ -226,10 +227,12 @@ public class LayerWithStyles
         mStylesMap.put(id, new RasterElement(name, isGeoTiff));
     }
 
-    public Long getStyleId(int i)
+    //return first url
+    public Long getStyleId()
     {
-        if (mStylesMap.size() >0)
+        if (mStylesMap.size() > 0)
             return mStylesMap.keySet().iterator().next();
+
         return 0L;
     }
 
@@ -252,12 +255,12 @@ public class LayerWithStyles
     }
 
 
-    public String getTMSUrl(int styleNo)
+    public String getTMSUrl()
     {
         Long id = mRemoteId;
         if (getType() == Connection.NGWResourceTypePostgisLayer || getType() == Connection.NGWResourceTypeWMSClient ||
                 getType() == Connection.NGWResourceTypeRasterLayer || getType() == Connection.NGWResourceTypeVectorLayer)
-            id = getStyleId(styleNo);
+            id = getStyleId();
 
         return NGWUtil.getTMSUrl(mConnection.getURL(), new Long[]{id});
     }
