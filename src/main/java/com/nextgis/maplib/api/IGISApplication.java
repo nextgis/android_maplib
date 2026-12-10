@@ -270,4 +270,14 @@ public interface IGISApplication
 
     void clearSavedSelection();
 
+
+    // load gdal obj for fitt - filePath
+    void loadGdalForLayer(int lId, String filePath);
+
+    // free from memory
+    void freeGdalForLayer(int lId);
+
+    // get tif borders
+    public  GeoEnvelope getGeoTiffEnvelope(int layerId);
+
 }

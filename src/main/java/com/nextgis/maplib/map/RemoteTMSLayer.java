@@ -54,6 +54,7 @@ import static com.nextgis.maplib.util.Constants.LAYERTYPE_REMOTE_TMS;
 import static com.nextgis.maplib.util.Constants.NOT_FOUND;
 import static com.nextgis.maplib.util.Constants.TAG;
 import static com.nextgis.maplib.util.GeoConstants.MERCATOR_MAX;
+import static com.nextgis.maplib.util.GeoConstants.TMSTYPE_GEOTIFF;
 
 
 public class RemoteTMSLayer
@@ -343,9 +344,8 @@ public class RemoteTMSLayer
     }
 
 
-    public boolean getIsOfflie()
-    {
-        return mIsOfflineLayer;
+    public boolean getIsOfflie() {
+        return mIsOfflineLayer || mTMSType == TMSTYPE_GEOTIFF;
     }
 
 

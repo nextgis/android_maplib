@@ -136,6 +136,7 @@ import static com.nextgis.maplib.map.MPLFeaturesUtils.prop_order;
 import static com.nextgis.maplib.map.MPLFeaturesUtils.prop_signature_text;
 import static com.nextgis.maplib.map.MPLFeaturesUtils.source_namepart;
 import static com.nextgis.maplib.map.MPLFeaturesUtils.source_polygon_text;
+import static com.nextgis.maplib.util.Constants.FILE_GEO_TIFF;
 import static com.nextgis.maplib.util.Constants.MAP_LIMITS_Y;
 import static com.nextgis.maplib.util.Constants.MESSAGE_ALERT_INTENT;
 import static com.nextgis.maplib.util.Constants.MESSAGE_EXTRA;
@@ -152,6 +153,7 @@ import static com.nextgis.maplib.util.GeoConstants.GTPolygon;
 import static com.nextgis.maplib.util.GeoConstants.GT_MEASURMENT;
 import static com.nextgis.maplib.util.GeoConstants.GT_RASTER_WA;
 import static com.nextgis.maplib.util.GeoConstants.GT_TRACK_WA;
+import static com.nextgis.maplib.util.GeoConstants.TMSTYPE_GEOTIFF;
 import static com.nextgis.maplib.util.GeoConstants.TMSTYPE_MBTILES_RASTER;
 import static com.nextgis.maplib.util.MbTilesInfo.MBTILES_FILENAME;
 import static com.nextgis.maplib.util.MbTilesInfo.isMbtileFileReadyForLoad;
@@ -615,9 +617,16 @@ public class MapDrawable
                                 return;
                             }
                         }
-                        if (layer.getTMSType() == TMSTYPE_MBTILES_RASTER)
+
+                        if (layer.getTMSType() == TMSTYPE_GEOTIFF) {
+                            http://127.0.0.1:8080/{layer}/{z}/{x}/{y}.png
+                            rasterLayersURLMap.put(layer.getId(), "http://127.0.0.1:8080/" + layer.getId() + "/{z}/{x}/{y}.png");
+                            ((IGISApplication)getContext().getApplicationContext()).loadGdalForLayer(layer.getId(),
+                                    (layer).getPath().toString() + "/" + FILE_GEO_TIFF);
+                        }  else  if (layer.getTMSType() == TMSTYPE_MBTILES_RASTER)
                             rasterLayersURLMap.put(layer.getId(), "mbtiles://" + (layer).getPath().toString() + "/" + MBTILES_FILENAME);
                         else
+
                             rasterLayersURLMap.put(layer.getId(), "file://" + (layer).getPath().toString() + "/{z}/{x}/{y}.tile");
                         rasterLayersTmsTypeMap.put(layer.getId(), layer.getTMSType());
                     }
@@ -966,6 +975,13 @@ public class MapDrawable
                         layersType.put(layer.getId(), GT_RASTER_WA);
                         layersPath.put(layer.getId(), layer.getPath().toString());
 
+                        if (layer.getTMSType() == TMSTYPE_GEOTIFF) {
+                            http://127.0.0.1:8080/{z}/{x}/{y}.png
+                            rasterLayersURLMap.put(layer.getId(), "http://127.0.0.1:8080/" + layer.getId() + "/{z}/{x}/{y}.png");
+                            ((IGISApplication)getContext().getApplicationContext()).loadGdalForLayer(layer.getId(),
+                                    (layer).getPath().toString() + "/" + FILE_GEO_TIFF);
+
+                        }  else
                         if (layer.getTMSType() == TMSTYPE_MBTILES_RASTER)
                             rasterLayersURLMap.put(layer.getId(), "mbtiles://" + (layer).getPath().toString() + "/" + MBTILES_FILENAME);
                         else
@@ -1517,6 +1533,14 @@ public class MapDrawable
                     }
 
                     layersType.put(layer.getId(), GT_RASTER_WA);
+
+                    if (layer.getTMSType() == TMSTYPE_GEOTIFF) {
+                        http://127.0.0.1:8080/{layer}/{z}/{x}/{y}.png
+                        rasterLayersURLMap.put(layer.getId(), "http://127.0.0.1:8080/" + layer.getId() + "/{z}/{x}/{y}.png");
+                        ((IGISApplication)getContext().getApplicationContext()).loadGdalForLayer(layer.getId(),
+                                (layer).getPath().toString() + "/" + FILE_GEO_TIFF);
+
+                    }  else
                     if (layer.getTMSType() == TMSTYPE_MBTILES_RASTER)
                         rasterLayersURLMap.put(layer.getId(), "mbtiles://" + (layer).getPath().toString() + "/" + MBTILES_FILENAME);
                     else

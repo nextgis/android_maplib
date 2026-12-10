@@ -1,25 +1,25 @@
-    /*
- * Project:  NextGIS Mobile
- * Purpose:  Mobile GIS for Android.
- * Author:   Dmitry Baryshnikov (aka Bishop), bishop.dev@gmail.com
- * Author:   NikitaFeodonit, nfeodonit@yandex.com
- * Author:   Stanislav Petriakov, becomeglory@gmail.com
- * *****************************************************************************
- * Copyright (c) 2012-2021 NextGIS, info@nextgis.com
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU Lesser Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU Lesser Public License for more details.
- *
- * You should have received a copy of the GNU Lesser Public License
- * along with this program.  If not, see <http://www.gnu.org/licenses/>.
- */
+/*
+* Project:  NextGIS Mobile
+* Purpose:  Mobile GIS for Android.
+* Author:   Dmitry Baryshnikov (aka Bishop), bishop.dev@gmail.com
+* Author:   NikitaFeodonit, nfeodonit@yandex.com
+* Author:   Stanislav Petriakov, becomeglory@gmail.com
+* *****************************************************************************
+* Copyright (c) 2012-2021 NextGIS, info@nextgis.com
+*
+* This program is free software: you can redistribute it and/or modify
+* it under the terms of the GNU Lesser Public License as published by
+* the Free Software Foundation, either version 3 of the License, or
+* (at your option) any later version.
+*
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU Lesser Public License for more details.
+*
+* You should have received a copy of the GNU Lesser Public License
+* along with this program.  If not, see <http://www.gnu.org/licenses/>.
+*/
 
 apply plugin: 'com.android.library'
 
@@ -27,7 +27,7 @@ android {
     defaultConfig {
         minSdkVersion 26
         compileSdk 37
-        versionName '3.2.2' // DONT REMOVE!!! update with mobile app
+        versionName '3.4.0' // DONT REMOVE!!! update with mobile app
         buildConfigField "String", "VERSION_NAME", "\"$versionName\""
     }
     productFlavors {
@@ -85,10 +85,12 @@ dependencies {
 
     implementation 'com.android.volley:volley:1.2.1'
 
-
     implementation 'com.google.code.gson:gson:2.14.0'
 
     implementation 'io.tus.java.client:tus-java-client:0.5.1'
     implementation 'io.tus.android.client:tus-android-client:0.1.12'
+
+    implementation 'org.nanohttpd:nanohttpd:2.3.1'
+    api project(':gdal')
 
 }

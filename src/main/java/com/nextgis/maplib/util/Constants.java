@@ -92,6 +92,8 @@ public interface Constants
     String LAYER_PREFIX = "layer_";
     String MAP_EXT      = ".ngm";
 
+    String FILE_GEO_TIFF = "tlayer.tif"; // store form in json file (next of NGFP file format. ngfp - old format now)
+
     /**
      * notifications
      */

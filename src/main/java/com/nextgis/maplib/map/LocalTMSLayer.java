@@ -30,6 +30,7 @@ import android.net.Uri;
 import android.util.Log;
 
 import com.nextgis.maplib.R;
+import com.nextgis.maplib.api.IGISApplication;
 import com.nextgis.maplib.api.IProgressor;
 import com.nextgis.maplib.datasource.GeoEnvelope;
 import com.nextgis.maplib.datasource.TileItem;
@@ -57,7 +58,7 @@ import static com.nextgis.maplib.util.Constants.JSON_LEVEL_KEY;
 import static com.nextgis.maplib.util.Constants.JSON_MAXLEVEL_KEY;
 import static com.nextgis.maplib.util.Constants.JSON_MINLEVEL_KEY;
 import static com.nextgis.maplib.util.Constants.LAYERTYPE_LOCAL_TMS;
-
+import static com.nextgis.maplib.util.GeoConstants.TMSTYPE_GEOTIFF;
 
 /**
  * The tiles in device folder as image
@@ -340,6 +341,11 @@ public class LocalTMSLayer
 
     @Override
     public GeoEnvelope getExtents() {
+        if (getTMSType() == TMSTYPE_GEOTIFF){
+            GeoEnvelope env = new GeoEnvelope();
+            return  ((IGISApplication)getContext().getApplicationContext()).getGeoTiffEnvelope(getId());
+        }
+
         if(null == mLimits)
             return super.getExtents();
         Integer firstZoom = GeoConstants.DEFAULT_MAX_ZOOM;
