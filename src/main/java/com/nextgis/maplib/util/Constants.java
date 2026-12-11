@@ -43,7 +43,7 @@ public interface Constants
      */
     String MAPLIB_USER_AGENT_PART = "NextGIS-Maplib/" + BuildConfig.VERSION_NAME;
 
-    int    IO_BUFFER_SIZE     = 32 * 1024; // 32k
+    int    IO_BUFFER_SIZE     = 128 * 1024; // 128k
     int    MAX_CONTENT_LENGTH = 5 * 1024 * 1024; //5Mb
 
     long MIN_LOCAL_FEATURE_ID = 10000000;
