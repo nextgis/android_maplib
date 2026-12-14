@@ -27,7 +27,7 @@ android {
     defaultConfig {
         minSdkVersion 26
         compileSdk 37
-        versionName '3.4.0' // DONT REMOVE!!! update with mobile app
+        versionName project.property("appVersionName") // DONT REMOVE!!! update with mobile app
         buildConfigField "String", "VERSION_NAME", "\"$versionName\""
     }
     productFlavors {
