@@ -1,7 +1,11 @@
 package com.nextgis.maplib.map.MLP;
 
+import static com.nextgis.maplib.util.NetworkUtil.getUserAgent;
+
 import android.os.Environment;
 import android.util.Log;
+
+import com.nextgis.maplib.util.Constants;
 
 import java.io.File;
 import java.io.IOException;
@@ -74,11 +78,12 @@ public class AuthInterceptorNG implements Interceptor {
 
         for (String[] part : accounts) {
             if (originalRequest.url().toString().contains(part[0])
-            && originalRequest.url().toString().contains(part[1])) {
+                          && originalRequest.url().toString().contains(part[1])) {
 
                 Log.d("AuthInterceptor", "Adding Authorization to: " + originalRequest.url());
                 Request newRequest = originalRequest.newBuilder()
                         .addHeader("Authorization", part[2])
+                        .header("User-Agent", getUserAgent(Constants.MAPLIB_USER_AGENT_PART))
                         .build();
                 return chain.proceed(newRequest);
             }
