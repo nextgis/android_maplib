@@ -2345,6 +2345,8 @@ public class MapDrawable
         unselectFeatureFromEdit(backToOriginal, false);
         hideMarker();
 
+        if (maplibreMap.get() == null)
+            return;
         Layer layer = maplibreMap.get().getStyle().getLayer("selected-polygon-fill");
         if (layer != null)
             maplibreMap.get().getStyle().removeLayer(fillPolyEditLayer);
@@ -3415,7 +3417,8 @@ public class MapDrawable
     }
 
     public void clearPressedPoint(){
-        selectedDotSource.setGeoJson(FeatureCollection.fromFeatures(emptyList()));
+        if (selectedDotSource != null)
+            selectedDotSource.setGeoJson(FeatureCollection.fromFeatures(emptyList()));
     }
 
     // check if need sign for polygon
